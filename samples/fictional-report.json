@@ -1,0 +1,134 @@
+{
+  "assessmentId": "sample",
+  "generatedAt": "2026-12-16T18:00:00.000Z",
+  "model": "fictional-sample",
+  "source": {
+    "profile": {
+      "industryId": "furniture",
+      "industry": "Furniture",
+      "companySize": "11–50",
+      "country": "Kosovo",
+      "role": "Owner or founder"
+    },
+    "contact": {
+      "fullName": "Arita Kelmendi",
+      "companyName": "Helvora Atelier",
+      "email": "arita@helvora.example",
+      "website": "helvora.example",
+      "phone": "+383 44 000 000",
+      "consentToDiscuss": true
+    },
+    "responses": [
+      { "section": "profile", "question": "Which industry best describes your business?", "answer": "Furniture" },
+      { "section": "profile", "question": "How many people work in the business?", "answer": "11–50" },
+      { "section": "profile", "question": "Where is the business based?", "answer": "Kosovo" },
+      { "section": "profile", "question": "What is your role?", "answer": "Owner or founder" },
+      { "section": "operations", "question": "How is a custom order specified before work starts?", "answer": "Photos and messages passed between teams" },
+      { "section": "operations", "question": "How do the showroom and the workshop stay aligned?", "answer": "People ask each other when a customer wants an update" },
+      { "section": "operations", "question": "How do you know whether a fabric, finish or material is available?", "answer": "Someone checks the storeroom or calls a supplier" },
+      { "section": "operations", "question": "How are delivery and installation scheduled?", "answer": "We arrange each visit when the piece is ready" },
+      { "section": "operations", "question": "What happens when a customer changes a design after ordering?", "answer": "The change is agreed in conversation and may not reach everyone" },
+      { "section": "technology", "question": "Which tools does the business rely on today?", "answer": "Spreadsheets; WhatsApp, Viber or a similar chat tool; Accounting software" },
+      { "section": "technology", "question": "Which administrative work gets repeated most often?", "answer": "Typing the same information into more than one place; Chasing colleagues for a status update; Sending routine updates to customers or partners" },
+      { "section": "technology", "question": "How much of your information is typed in by hand?", "answer": "Every day" },
+      { "section": "technology", "question": "What gets in the way of the operation most?", "answer": "We cannot see what is happening without asking someone; Too much depends on a few people; Customers or partners wait longer than they should" },
+      { "section": "technology", "question": "What would you most like to improve first?", "answer": "A clearer view of daily operations; Less repetitive administrative work; A smoother experience for customers" },
+      { "section": "technology", "question": "When would you want to act on a recommendation?", "answer": "Sometime in the next three months" },
+      { "section": "technology", "question": "What is the biggest problem you want help with?", "answer": "Once a sofa is sold, I am the only person who can say whether the fabric has arrived and when we can deliver." }
+    ]
+  },
+  "report": {
+    "executiveSummary": "Helvora Atelier can describe a custom order, but the order does not yet have one home. Specifications travel as photos and messages, the showroom asks the workshop for status, and fabric availability is confirmed by checking the storeroom or calling a supplier. Delivery is arranged only when a piece is ready, and a design change agreed in conversation may not reach everyone.\n\nThe practical starting point is a single job record from confirmed sale to installation. Accounting software can stay where it is. The gain in the next 90 days is that the showroom, workshop and owner can answer the same three questions without a phone call: what was specified, whether the material is in, and when delivery is planned.",
+    "digitalMaturity": {
+      "level": "Early",
+      "rationale": "The business already uses spreadsheets, chat and accounting software, so information is not only on paper. The work of a job is still held together by people. Status, specification and delivery are not recorded in one place, and the owner is the person others ask. That is an early stage of digital maturity: useful tools exist, but they do not yet carry the operation.",
+      "strengths": [
+        "The path from sale to delivery is understood well enough to describe.",
+        "Accounting software is already part of normal work, so invoicing does not need to be reinvented.",
+        "A team of this size can share one job list without a large rollout."
+      ],
+      "gaps": [
+        "A confirmed order has no single specification that both the showroom and the workshop use.",
+        "Material availability is discovered by looking or calling, rather than recorded against the job.",
+        "Delivery dates and later design changes are not reliably visible to the whole team."
+      ]
+    },
+    "operationalBottlenecks": [
+      {
+        "title": "The owner is the status system",
+        "detail": "After a sofa is sold, the owner is the person who knows whether the fabric has arrived and when delivery is possible. The showroom finds out by asking. Work waits on that conversation, and the answer leaves with the person who gave it.",
+        "evidence": "You wrote that you are the only person who can say whether the fabric has arrived and when delivery is possible. The showroom and workshop also stay aligned by asking each other."
+      },
+      {
+        "title": "The specification is split across messages",
+        "detail": "Photos and messages are a reasonable way to start a custom order, and a poor place to keep the final decision. A later question about fabric, size or finish means searching a chat. A change agreed in conversation can miss the person who is about to cut or upholster.",
+        "evidence": "Custom orders are specified through photos and messages. Design changes are agreed in conversation and may not reach everyone."
+      },
+      {
+        "title": "Delivery is planned too late",
+        "detail": "A visit is arranged when the piece is ready. The customer has no date to hold onto while the job is in the workshop, and the team cannot see a queue of promised installations. That matches the priority you gave to a smoother customer experience.",
+        "evidence": "Delivery and installation are arranged when the piece is ready, and customers wait longer than they should."
+      }
+    ],
+    "automationOpportunities": [
+      {
+        "title": "Open a job record when the sale is confirmed",
+        "detail": "The record should hold the customer, the piece, the agreed specification, photos, and the person responsible. Creating it can be a short form, not an automatic chain. The point is that the same record is where the next update goes.",
+        "whyItFits": "The repeated work you named is typing the same information in more than one place and chasing people for status. One record removes both, without requiring a new way to design furniture."
+      },
+      {
+        "title": "Record the fabric check on the job",
+        "detail": "When someone checks the storeroom or calls the supplier, the result should be written on the job: available, ordered, or blocked. A simple reminder can ask for that update before cutting is scheduled. The check itself can stay manual.",
+        "whyItFits": "Availability is currently confirmed by a physical check or a supplier call. Keeping the result is the missing step, and it is the fact you personally hold today."
+      },
+      {
+        "title": "Send the customer update from the job status",
+        "detail": "A person should still send the message. The status on the job — specification agreed, material in, in the workshop, delivery booked — gives them the text of the update. That replaces writing a fresh explanation from memory each time.",
+        "whyItFits": "Sending routine customer updates is already a repeated task, and a clearer customer experience is one of the three things you want first."
+      }
+    ],
+    "technologyRecommendations": [
+      {
+        "title": "Keep the accounting software, and do not start with a large furniture suite",
+        "detail": "Invoicing is not the problem you described. A broad industry system would ask the team to change quoting, stock, production and finance at once. That is more change than the next three months need.",
+        "fit": "You already rely on accounting software. The gap is the job, not the invoice."
+      },
+      {
+        "title": "Use one shared list the workshop will open every day",
+        "detail": "A spreadsheet can be the first version if it is the only list and it lives where both rooms can edit it. A lightweight shared tracker is better once the columns are settled: specification, material, stage, delivery date, and the latest change. Choose the option people will update before choosing the one with more features.",
+        "fit": "Spreadsheets are already in use. The failure mode to avoid is a second list beside the chat."
+      },
+      {
+        "title": "Attach the specification to the job and retire the chat as the record",
+        "detail": "Chat can stay for quick questions. The photo and the decision it led to should be saved on the job. Agree that a design change is real only when the job has been updated, then tell the workshop.",
+        "fit": "This matches how orders are specified today, and it closes the gap where a spoken change does not reach everyone."
+      }
+    ],
+    "roadmap90Days": {
+      "days1to30": [
+        "Write the stages a Helvora job actually passes through, from confirmed sale to installation.",
+        "Agree the few fields a job must have: piece, specification, material status, owner, and delivery date.",
+        "Put every open job on one shared list and stop keeping a private version.",
+        "Use the list for one week and note which updates people skip."
+      ],
+      "days31to60": [
+        "Require the specification and material status on the job before work starts in the workshop.",
+        "Have the showroom answer a customer from the list, and record any question the list cannot answer.",
+        "When a design changes, update the job before the workshop continues.",
+        "Keep accounting as it is. Do not move invoices into the job list."
+      ],
+      "days61to90": [
+        "Add a delivery date to each active job, even when it is still a target rather than a booked visit.",
+        "Send customer updates from those statuses, with a person still responsible for sending them.",
+        "Review which questions still come only to the owner, and add the missing field or habit.",
+        "Decide whether the shared list is enough or whether a simple tracker should replace the spreadsheet. Decide from the missed updates, not from a software catalogue."
+      ]
+    },
+    "nextSteps": [
+      "Read this with the person who runs the workshop and mark anything that does not match the real sequence of a job.",
+      "Choose the single list the showroom and workshop will both update, and name who creates a job when a sale is confirmed.",
+      "Try the list on current orders before adding new software.",
+      "If you want a working session on the job stages, NounnLabs can do that from this assessment. No tool needs to be chosen first."
+    ]
+  }
+}
