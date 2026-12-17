@@ -33,7 +33,23 @@ export function connectDatabase() {
 }
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
+  res.json({
+    ok: true,
+    database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+    configured: {
+      mongodbUri: Boolean(process.env.MONGODB_URI),
+      clientOrigin: Boolean(process.env.CLIENT_ORIGIN),
+      smtp: Boolean(process.env.SMTP_HOST && process.env.NOTIFY_TO),
+    },
+  });
+});
+
+// Reports whether the database is reachable, without exposing the connection string.
+app.get("/api/health/db", (_req, res) => {
+  connectDatabase().then(
+    () => res.json({ ok: true, database: "connected" }),
+    (error) => res.status(503).json({ ok: false, database: "unreachable", reason: String(error.name || "Error") }),
+  );
 });
 
 app.post(
